@@ -128,15 +128,8 @@ Lsp.ts = {
     end,
   },
 
-  -- ts_ls = {
-  --   cmd = { "typescript-language-server", "--stdio" },
-  --   on_attach = ts_on_attach,
-  --   filetypes = utils.extend(TsFileTypes, ReactFileTypes),
-  --   root_dir = non_deno_root_dir
-  -- },
-
-  tsgo = {
-    cmd = { "tsgo", "--lsp", "--stdio" },
+  ts_ls = {
+    cmd = { "typescript-language-server", "--stdio" },
     on_attach = ts_on_attach,
     filetypes = utils.extend(TsFileTypes, ReactFileTypes),
     root_dir = non_deno_root_dir
@@ -374,6 +367,12 @@ return {
     --   end,
     -- })
 
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "*",
+      callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+      end,
+    })
 
     vim.diagnostic.config({ virtual_text = true, float = true, virtual_lines = true })
 
